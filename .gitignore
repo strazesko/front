@@ -1,0 +1,25 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Legacy WordPress mirror — content source, not code (~2GB)
+institut/
+
+# Local archives
+*.rar
+*.zip
+
+# Brainstorming companion artifacts
+.superpowers/
+
+# Local IDE/agent state
+.agents/
+.claude/
+
+# Dev-server captured logs
+vite-dev.*.log
