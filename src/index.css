@@ -1,31 +1,66 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-medical-blue: #1e3a8a; /* Tailwind blue-900 */
-  --color-medical-blue-hover: #1e40af; /* Tailwind blue-800 */
-  --color-medical-teal: #1d4ed8; /* Tailwind blue-700. Mapped from teal to match the new action color */
-  --color-medical-teal-hover: #1e40af; /* Tailwind blue-800 */
-  --color-surface: #f8fafc; /* slate-50 */
-  --color-text-main: #0f172a; /* slate-900 */
-  --color-text-muted: #64748b; /* slate-500 */
-  
+  /* Бренд (navy) */
+  --color-brand: #1e3a8a;
+  --color-brand-deep: #0f1f4a;
+  --color-brand-soft: #dde6f6;
+
+  /* Дія (teal) */
+  --color-action: #0d9488;
+  --color-action-hover: #0f766e;
+  --color-action-ring: #5eead4;
+  --color-action-soft: #f0fdfa;
+
+  /* Статус */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* Поверхні і текст */
+  --color-surface: #f8fafc;
+  --color-text-main: #0f172a;
+  --color-text-muted: #64748b;
+
+  /* Радіус */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Тіні */
+  --shadow-soft: 0 4px 12px -2px rgb(13 148 136 / .12);
+  --shadow-cta:  0 8px 18px -6px rgb(13 148 136 / .45);
+  --shadow-card: 0 1px 3px rgb(15 23 42 / .06), 0 4px 14px -4px rgb(15 23 42 / .08);
+
+  /* Шрифти */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+
+  /* Зворотна сумісність зі старими сторінками */
+  --color-medical-blue: var(--color-brand);
+  --color-medical-blue-hover: var(--color-brand-deep);
+  --color-medical-teal: var(--color-action);
+  --color-medical-teal-hover: var(--color-action-hover);
 }
 
 @layer base {
   body {
     @apply font-sans antialiased bg-slate-50 text-[var(--color-text-main)];
   }
-  
+
   h1 {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--color-medical-blue)] mb-6;
+    @apply text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-[var(--color-brand)] mb-6 leading-tight;
+    letter-spacing: -1.2px;
   }
   h2 {
-    @apply text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--color-medical-blue)] mb-4;
+    @apply text-2xl sm:text-[28px] font-bold tracking-tight text-[var(--color-brand)] mb-4 leading-tight;
+    letter-spacing: -.6px;
   }
   h3 {
-    @apply text-xl sm:text-2xl font-medium tracking-tight text-[var(--color-text-main)] mb-3;
+    @apply text-xl font-bold tracking-tight text-[var(--color-text-main)] mb-3;
   }
 }
 
