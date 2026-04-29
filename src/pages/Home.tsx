@@ -32,7 +32,7 @@ export const Home = () => {
           { label: "Діагностика КТ/МРТ", href: "https://likari.in.ua/" },
           { label: "Платні послуги та ціни", href: "/prices" },
         ]}
-        photoBanner={{ src: "/img/clinic/building.webp", alt: "Будівля Інституту Стражеска" }}
+        photoBanner={{ src: "/img/clinic/building.jpg", alt: "Будівля Інституту Стражеска" }}
       />
 
       <Section tone="gradient">
