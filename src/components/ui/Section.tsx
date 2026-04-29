@@ -3,16 +3,10 @@ import { cn } from "./Button";
 
 type Tone = "default" | "soft" | "navy" | "gradient";
 
-export interface SectionProps {
+export interface SectionProps extends React.HTMLAttributes<HTMLElement> {
   tone?: Tone;
   /** Контейнер всередині секції. За замовчуванням — `max-w-6xl`. */
   contained?: boolean;
-  className?: string;
-  children?: React.ReactNode;
-  id?: string;
-  style?: React.CSSProperties;
-  "aria-label"?: string;
-  "aria-labelledby"?: string;
 }
 
 const TONE_CLASS: Record<Tone, string> = {

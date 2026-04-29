@@ -11,11 +11,9 @@ const VARIANT_CLASS: Record<BadgeVariant, string> = {
   urgent: "bg-red-100 text-red-800",
 };
 
-export interface BadgeProps {
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
   icon?: React.ReactNode;
-  className?: string;
-  children?: React.ReactNode;
 }
 
 export const Badge = ({ variant = "neutral", icon, className, children, ...rest }: BadgeProps) => (
