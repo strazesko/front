@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -42,7 +40,7 @@
   /* Зворотна сумісність зі старими сторінками */
   --color-medical-blue: var(--color-brand);
   --color-medical-blue-hover: var(--color-brand-deep);
-  --color-medical-teal: var(--color-action);
+  --color-medical-teal: var(--color-action-hover);
   --color-medical-teal-hover: var(--color-action-hover);
 }
 
@@ -52,11 +50,11 @@
   }
 
   h1 {
-    @apply text-3xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight text-[var(--color-brand)] mb-6 leading-tight;
+    @apply text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-[var(--color-brand)] mb-6 leading-tight;
     letter-spacing: -1.2px;
   }
   h2 {
-    @apply text-2xl sm:text-[28px] font-bold tracking-tight text-[var(--color-brand)] mb-4 leading-tight;
+    @apply text-2xl sm:text-[28px] font-bold text-[var(--color-brand)] mb-4 leading-tight;
     letter-spacing: -.6px;
   }
   h3 {
