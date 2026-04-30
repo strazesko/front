@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Badge } from "./Badge";
 import type { Scenario, PaymentMode } from "../../data/scenarios";
@@ -28,9 +27,11 @@ export const ScenarioCard = ({ scenario, isExpanded, onToggle }: ScenarioCardPro
       type="button"
       onClick={onToggle}
       aria-expanded={isExpanded}
+      aria-controls={`scenario-detail-${scenario.id}`}
       className={cn(
         "text-left flex flex-col rounded-[var(--radius-md)] border-[1.5px] bg-white p-5 transition-all duration-150",
         "hover:border-[var(--color-action-ring)] hover:shadow-[var(--shadow-soft)] hover:-translate-y-0.5",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-action-ring)] focus-visible:ring-offset-2",
         isExpanded
           ? "border-[var(--color-action)] bg-[var(--color-action-soft)]"
           : "border-slate-200"
@@ -67,9 +68,3 @@ export const ScenarioCard = ({ scenario, isExpanded, onToggle }: ScenarioCardPro
     </button>
   );
 };
-
-export const ScenarioCardLink = ({ scenario, href }: { scenario: Scenario; href: string }) => (
-  <Link to={href} className="contents">
-    <ScenarioCard scenario={scenario} isExpanded={false} onToggle={() => {}} />
-  </Link>
-);

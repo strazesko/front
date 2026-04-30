@@ -16,7 +16,7 @@ export const NszuBanner = () => {
       <div className="relative">
         <EyebrowSerif className="text-teal-200 mb-2">Програма медичних гарантій</EyebrowSerif>
         <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 text-white">
-          За направленням НСЗУ — <span className="text-teal-100">безкоштовно</span>
+          За направленням НСЗУ — <span className="underline decoration-teal-200 decoration-4 underline-offset-4">безкоштовно</span>
         </h2>
         <p className="text-sm md:text-base leading-relaxed opacity-95 max-w-2xl mb-5">
           Консультації, ЕКГ, ЕхоКГ, госпіталізація — у межах ПМГ. Якщо ваш сімейний лікар видав направлення, ви не платите за послуги.

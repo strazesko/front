@@ -1,11 +1,23 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "./Button";
 import { Eyebrow } from "./Eyebrow";
 import type { Scenario } from "../../data/scenarios";
 
 export const ScenarioDetail = ({ scenario }: { scenario: Scenario }) => {
+  const ref = useRef<HTMLElement>(null);
+
+  // On mobile especially, the detail panel is rendered after the full grid;
+  // scroll it into view so users don't miss the disclosure.
+  useEffect(() => {
+    ref.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [scenario.id]);
+
   return (
-    <article className="rounded-[var(--radius-md)] border-2 border-[var(--color-action)] bg-white p-6 md:p-7 shadow-[var(--shadow-soft)]">
+    <article
+      ref={ref}
+      id={`scenario-detail-${scenario.id}`}
+      className="rounded-[var(--radius-md)] border-2 border-[var(--color-action)] bg-white p-6 md:p-7 shadow-[var(--shadow-soft)]">
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.4fr] gap-7">
         <div>
           <div className="mb-2"><Eyebrow>{scenario.icon} Сценарій активний</Eyebrow></div>

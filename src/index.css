@@ -6,11 +6,11 @@
   --color-brand-deep: #0f1f4a;
   --color-brand-soft: #dde6f6;
 
-  /* Дія (teal) */
-  --color-action: #0d9488;
-  --color-action-hover: #0f766e;
-  --color-action-ring: #5eead4;
-  --color-action-soft: #f0fdfa;
+  /* Дія (teal) — AA-safe: white text on --color-action passes 5.0:1 */
+  --color-action: #0f766e;        /* teal-700, was #0d9488 — fixed for WCAG AA on white text */
+  --color-action-hover: #115e59;  /* teal-800 */
+  --color-action-ring: #5eead4;   /* teal-300 — for focus rings only */
+  --color-action-soft: #f0fdfa;   /* teal-50 — surface bg only */
 
   /* Статус */
   --color-success: #16a34a;
