@@ -7,10 +7,16 @@ import type { Scenario } from "../../data/scenarios";
 export const ScenarioDetail = ({ scenario }: { scenario: Scenario }) => {
   const ref = useRef<HTMLElement>(null);
 
-  // On mobile especially, the detail panel is rendered after the full grid;
-  // scroll it into view so users don't miss the disclosure.
+  // The detail panel is rendered after the full 6-card grid; scroll it into
+  // view so users see "Сценарій активний" instead of having to find it.
+  // Use block:"start" with sticky-header offset so the active eyebrow + h4
+  // land just below the header, not at the page edge.
   useEffect(() => {
-    ref.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const el = ref.current;
+    if (!el) return;
+    const HEADER_OFFSET = 80; // sticky white header height
+    const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+    window.scrollTo({ top, behavior: "smooth" });
   }, [scenario.id]);
 
   return (

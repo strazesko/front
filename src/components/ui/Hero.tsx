@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Clock, Activity } from "lucide-react";
 import { Button } from "./Button";
-import { EyebrowSerif } from "./EyebrowSerif";
 import { Badge } from "./Badge";
 import { SITE_CONTACTS } from "../../data/site";
 
@@ -18,13 +17,9 @@ export const Hero = ({ primaryCta, secondaryCtas, photoBanner }: HeroProps) => {
   return (
     <section className="bg-gradient-to-b from-[var(--color-action-soft)] via-white to-white">
       <div className="container mx-auto max-w-4xl px-4 pt-12 md:pt-16 pb-6 text-center">
-        <Badge variant="success" className="mb-3">
+        <Badge variant="success" className="mb-4">
           ✓ безкоштовно за направленням НСЗУ
         </Badge>
-
-        <div className="mb-2">
-          <EyebrowSerif>Київ, з 1936 року</EyebrowSerif>
-        </div>
 
         <h1 className="text-4xl sm:text-5xl md:text-[56px] font-extrabold tracking-[-0.04em] leading-[1.05] text-[var(--color-brand-deep)] mb-4">
           Турбота про серце, якій <span className="text-[var(--color-action)]">можна довіряти</span>
