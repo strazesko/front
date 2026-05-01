@@ -1,16 +1,18 @@
 import { Link } from "react-router-dom";
-import { Activity, ArrowRight, Building2, Microscope } from "lucide-react";
+import { Activity, ArrowRight, Building2, Microscope, Stethoscope } from "lucide-react";
 import { DEPARTMENTS } from "../data/site";
 
 const CATEGORY_LABELS = {
   clinical: "Клінічні відділення",
   expert: "Експертні центри",
+  diagnostic: "Діагностичні підрозділи",
   science: "Наукові відділи",
 } as const;
 
 const CATEGORY_ICONS = {
   clinical: Activity,
   expert: Building2,
+  diagnostic: Stethoscope,
   science: Microscope,
 } as const;
 
@@ -20,16 +22,35 @@ export const ServicesPage = () => {
       acc[department.category].push(department);
       return acc;
     },
-    { clinical: [], expert: [], science: [] }
+    { clinical: [], expert: [], diagnostic: [], science: [] }
   );
 
   return (
     <div className="container mx-auto px-4 max-w-6xl py-12">
       <div className="max-w-3xl mb-10">
-        <h1 className="text-3xl md:text-4xl font-bold text-[var(--color-medical-blue)] mb-4">Послуги та відділення</h1>
-        <p className="text-lg text-slate-600 leading-relaxed">
-          Каталог підрозділів інституту, перенесений зі старого сайту. Оберіть напрям, щоб побачити короткий опис та перейти до запису або контакту з поліклінікою.
+        <p className="text-xs uppercase tracking-[0.2em] font-bold text-[var(--color-action)] mb-3">
+          Каталог інституту
         </p>
+        <h1 className="mb-4">Підрозділи інституту</h1>
+        <p className="text-lg text-slate-600 leading-relaxed">
+          Науково-клінічні відділення, експертні консультативно-діагностичні центри та наукові відділи. Оберіть напрям, щоб побачити склад фахівців, методи діагностики й лікування, контакти.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {(Object.keys(CATEGORY_LABELS) as Array<keyof typeof CATEGORY_LABELS>).map((category) => {
+            const count = grouped[category].length;
+            if (count === 0) return null;
+            return (
+              <a
+                key={category}
+                href={`#${category}`}
+                className="inline-flex items-center gap-2 rounded-full bg-blue-50 text-[var(--color-brand)] px-4 py-1.5 text-sm font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+              >
+                {CATEGORY_LABELS[category]}
+                <span className="text-xs text-slate-500">{count}</span>
+              </a>
+            );
+          })}
+        </div>
       </div>
 
       <div className="space-y-12">
@@ -42,7 +63,7 @@ export const ServicesPage = () => {
           }
 
           return (
-            <section key={category}>
+            <section key={category} id={category} className="scroll-mt-24">
               <div className="flex items-center gap-3 mb-5">
                 <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
                   <Icon className="w-6 h-6" />

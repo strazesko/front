@@ -11,6 +11,9 @@
     "lint": "tsc --noEmit",
     "test": "vitest",
     "firebase:login": "npx firebase-tools login",
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:preview": "node scripts/deploy.mjs --preview",
+    "deploy:assets": "node scripts/copy-legacy-assets.mjs",
     "deploy:firebase": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-firebase.ps1",
     "deploy:firebase:preview": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy-firebase.ps1 -Preview"
   },

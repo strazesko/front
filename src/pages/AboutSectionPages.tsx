@@ -1,13 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, CalendarDays, Camera, Landmark, Newspaper } from "lucide-react";
 
-const OLD_SITE_ROOT = "/institut/strazhesko.org.ua";
+const OLD_SITE_ROOT = "/media";
 
 const aboutTabs = [
   { to: "/about", label: "Клініка центру" },
   { to: "/about/history", label: "Історія" },
   { to: "/about/news", label: "Новини" },
-  { to: "/about/media", label: "Медіагалерея" },
+  { to: "/about/media", label: "Фотогалерея" },
 ];
 
 export const AboutTabs = () => {
@@ -226,7 +226,7 @@ export const AboutMediaPage = () => {
       <AboutTabs />
       <div className="mb-10">
         <p className="text-sm font-bold uppercase tracking-widest text-blue-700 mb-3">Фотоархів</p>
-        <h1 className="text-3xl md:text-4xl font-bold text-blue-950 mb-4">Медіагалерея</h1>
+        <h1 className="text-3xl md:text-4xl font-bold text-blue-950 mb-4">Фотогалерея</h1>
         <p className="max-w-3xl text-lg text-slate-700 leading-relaxed">
           Галерею старого сайту зібрано в єдину сітку: історичні кадри, клінічна робота, наукові події та інфраструктура центру.
         </p>

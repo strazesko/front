@@ -23,3 +23,13 @@ institut/
 
 # Dev-server captured logs
 vite-dev.*.log
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+.firebaserc.local
+
+# Playwright snapshots and screenshots from local dev/QA
+.playwright-mcp/
+/*.png

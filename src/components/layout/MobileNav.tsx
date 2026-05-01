@@ -28,15 +28,19 @@ export const MobileNav = () => {
               <Link to="/patients/appointment" onClick={toggle} className="text-slate-600 ml-4 text-sm">Записатися на прийом</Link>
               <Link to="/patients/hospitalization" onClick={toggle} className="text-slate-600 ml-4 text-sm">Госпіталізація</Link>
               <Link to="/prices" onClick={toggle} className="text-slate-600 ml-4 text-sm">Ціни</Link>
-              <Link to="/services" onClick={toggle} className="text-base font-bold">Послуги та відділення</Link>
+              <Link to="/services" onClick={toggle} className="text-base font-bold">Підрозділи</Link>
+              <Link to="/services#clinical" onClick={toggle} className="text-slate-600 ml-4 text-sm">Клінічні відділення</Link>
+              <Link to="/services#expert" onClick={toggle} className="text-slate-600 ml-4 text-sm">Експертні центри</Link>
+              <Link to="/services#diagnostic" onClick={toggle} className="text-slate-600 ml-4 text-sm">Діагностичні підрозділи</Link>
+              <Link to="/services#science" onClick={toggle} className="text-slate-600 ml-4 text-sm">Наукові відділи</Link>
               <Link to="/doctors" onClick={toggle} className="text-slate-600 ml-4 text-sm">Лікарі</Link>
               <Link to="/nszu" onClick={toggle} className="text-base font-bold">НСЗУ</Link>
+              <Link to="/education" onClick={toggle} className="text-base font-bold">Освіта та наука</Link>
               <Link to="/contacts" onClick={toggle} className="text-base font-bold">Контакти</Link>
 
               <div className="h-px bg-slate-100 my-2" />
 
               <Link to="/professionals" onClick={toggle} className="text-slate-600 text-sm">Фахівцям</Link>
-              <Link to="/education" onClick={toggle} className="text-slate-600 text-sm">Освіта і наука</Link>
               <Link to="/about" onClick={toggle} className="text-slate-600 text-sm">Про інститут</Link>
 
               <Link to="/patients/appointment" onClick={toggle} className="mt-3">

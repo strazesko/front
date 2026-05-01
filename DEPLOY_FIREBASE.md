@@ -19,8 +19,9 @@ npm run deploy:firebase
 
 1. `npm run lint`
 2. `npm run build`
-3. проверку `dist/index.html`
-4. `npx firebase-tools deploy --only hosting --project <project-id>`
+3. `node scripts/copy-legacy-assets.mjs` — копирует только реально используемые файлы из `institut/` в `dist/institut/` (~38 МБ из 2 ГБ архива)
+4. проверку `dist/index.html` и `dist/institut/`
+5. `npx firebase-tools deploy --only hosting --project <project-id>`
 
 ## Preview-деплой
 

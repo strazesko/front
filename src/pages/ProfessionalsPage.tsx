@@ -20,7 +20,7 @@ type ProfessionalLink = {
   note?: string;
 };
 
-const OLD_SITE_ROOT = "/institut/strazhesko.org.ua";
+const OLD_SITE_ROOT = "/media";
 
 const referralDocuments = [
   "документ, що посвідчує особу;",
@@ -36,97 +36,15 @@ const interventionalHighlights = [
   "рестенози, складні або «пограничні» стенози.",
 ];
 
-const methodicalRecommendations: ProfessionalLink[] = [
-  {
-    title: "Рекомендації ESC з лікування підвищеного артеріального тиску та гіпертензії 2024. Українська версія",
-    href: `${OLD_SITE_ROOT}/wp-content/uploads/2025/06/ESC-2024-uk-final.pdf`,
-    note: "Артеріальна гіпертензія",
-  },
-  {
-    title: "Настанова ESC щодо лікування хронічних коронарних синдромів 2024. Українська версія",
-    href: `${OLD_SITE_ROOT}/wp-content/uploads/2025/01/Pocket-Guidelines-new-z-titulkoyu-1.pdf`,
-    note: "Хронічні коронарні синдроми",
-  },
-  {
-    title: "Дисліпідемії: діагностика, профілактика та лікування",
-    href: `${OLD_SITE_ROOT}/upload/rekomendacii_ok.pdf`,
-    note: "Методичні рекомендації Українського товариства з атеросклерозу",
-  },
-  {
-    title: "Діагностика та лікування хронічної серцевої недостатності. Кишеньковий варіант, 2017",
-    href: `${OLD_SITE_ROOT}/upload/rekomendaciyi-hsn-a6-ost.pdf`,
-    note: "Серцева недостатність",
-  },
-  {
-    title: "Рекомендації з диференційної діагностики артеріальних гіпертензій",
-    href: `${OLD_SITE_ROOT}/upload/2014/11/12/rekomendaciyi-z-diferenciynoyi-diagnostiki-arterialnih-gipertenziy.pdf`,
-    note: "Диференційна діагностика",
-  },
-  {
-    title: "Рекомендації по терапії стабільної ішемічної хвороби серця",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/1_rekomendacii-_stabil_na_ihs.pdf`,
-    note: "Ішемічна хвороба серця",
-  },
-  {
-    title: "Прилади, що пройшли перевірку і рекомендовані для вимірювання АТ",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/2013_devices.doc`,
-    note: "Артеріальний тиск",
-  },
-  {
-    title: "Клінічні рекомендації з діагностики та лікування гострої серцевої недостатності",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/gsn_recommend_2012_final.doc`,
-    note: "Гостра серцева недостатність",
-  },
-  {
-    title: "Профілактика та лікування артеріальної гіпертензії",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/prestarium_recom_uipert_kniga.pdf`,
-    note: "Посібник до національної програми",
-  },
-  {
-    title: "Медикаментозне лікування стабільної стенокардії",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/kniga_medlikstabst.pdf`,
-    note: "Методичні рекомендації",
-  },
-  {
-    title: "Серцево-судинні захворювання: класифікація, стандарти діагностики та лікування",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/aboutheart.pdf`,
-    note: "Довідковий матеріал",
-  },
-  {
-    title: "Ведення хворих з гострими коронарними синдромами без стійкої елевації ST",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/oks_2007.doc`,
-    note: "Гострі коронарні синдроми",
-  },
-  {
-    title: "Діагностика та лікування фібриляції передсердь",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/book_ukr_-10-2011-_preview.pdf`,
-    note: "Порушення ритму серця",
-  },
-  {
-    title: "Діагностика і лікування метаболічного синдрому, цукрового діабету, предіабету і серцево-судинних захворювань",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/metodichka_a5_-n1402-_ua.pdf`,
-    note: "Кардіометаболічний ризик",
-  },
-  {
-    title: "Нітрати в лікуванні серцево-судинних захворювань",
-    href: `${OLD_SITE_ROOT}/upload/2015/04/29/microkhim_a6_block_32p_ukr_-32186-_v3.pdf`,
-    note: "Фармакотерапія",
-  },
-  {
-    title: "Міокардит: визначення, класифікація, стандарти діагностики та лікування",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/miocardit.doc`,
-    note: "Некоронарні хвороби серця",
-  },
-  {
-    title: "Медична реабілітація хворих після гострого порушення коронарного кровообігу",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/reabilitation.doc`,
-    note: "Реабілітація",
-  },
-  {
-    title: "Діагностика та лікування екстрасистолії і парасистолії",
-    href: `${OLD_SITE_ROOT}/upload/2014/02/20/e-p-sistology.rtf`,
-    note: "Аритмологія",
-  },
+const recommendationTopics = [
+  "Артеріальна гіпертензія (ESC 2024 + диференційна діагностика)",
+  "ІХС і коронарні синдроми (ESC 2024 хронічні КС, ГКС без ST, стабільна ІХС)",
+  "Серцева недостатність (повна, кишенькова та архівна редакції)",
+  "Дисліпідемії (українські та адаптовані ESC)",
+  "Аритмології та провідності (ФП, шлуночкові аритмії, екстрасистолія)",
+  "Кардіоміопатії, міокардит, клапанні вади серця",
+  "Реабілітація та кардіометаболічний ризик",
+  "Профілактика й інформаційні листи",
 ];
 
 const conferenceItems: ProfessionalLink[] = [
@@ -323,11 +241,31 @@ export const ProfessionalsPage = () => {
             <div>
               <h2 className="text-2xl font-bold text-slate-900">Методичні рекомендації</h2>
               <p className="mt-2 max-w-3xl text-slate-600">
-                Документи зі старої сторінки збережено як каталог. Частина матеріалів є архівною, тому перед клінічним використанням варто перевіряти актуальність версії.
+                Каталог зі старого сайту структуровано за клінічними темами. Понад 30 документів — від ESC 2024 до архівних методичних рекомендацій робочих груп.
               </p>
             </div>
           </div>
-          <LinkList items={methodicalRecommendations} />
+
+          <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <p className="text-sm font-bold uppercase tracking-widest text-blue-700 mb-3">
+              Теми каталогу
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
+              {recommendationTopics.map((topic) => (
+                <li key={topic} className="flex gap-3 text-sm text-slate-700">
+                  <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blue-700" />
+                  <span>{topic}</span>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/education/metodichni-rekomendatsiyi"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800 transition-colors cursor-pointer"
+            >
+              Перейти до повного каталогу
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </section>
 
         <section id="conferences" className="scroll-mt-28">

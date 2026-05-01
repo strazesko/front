@@ -9,14 +9,14 @@ import {
   FileText,
   HelpCircle,
   Pill,
-  QrCode,
+  CalendarCheck2,
   XCircle,
 } from "lucide-react";
 import { Button } from "../components/ui/Button";
 import { ContactPhoneMenu } from "../components/ContactPhoneMenu";
 import { SITE_CONTACTS } from "../data/site";
 
-const OLD_SITE_ROOT = "/institut/strazhesko.org.ua";
+const OLD_SITE_ROOT = "/media";
 
 const nszuPackages = [
   { code: "Пакет 3", title: "Хірургічні операції дорослим та дітям у стаціонарних умовах" },
@@ -138,7 +138,7 @@ const FAQS = [
   },
   {
     q: "Як записатися за направленням?",
-    a: "Можна записатися онлайн через QR-код або телефоном у реєстратурі. Під час запису підготуйте номер електронного направлення.",
+    a: "Можна записатися онлайн через сервіс Likari.in.ua або телефоном у реєстратурі. Під час запису підготуйте номер електронного направлення.",
   },
   {
     q: "Чи покриває НСЗУ всі ліки під час госпіталізації?",
@@ -160,17 +160,14 @@ export const NszuPage = () => {
           </div>
         </div>
 
-        <aside className="rounded-xl border border-blue-100 bg-blue-950 p-5 text-white">
+        <aside className="rounded-xl border border-blue-100 bg-blue-950 p-6 text-white">
           <div className="mb-4 flex items-center gap-3">
-            <QrCode className="h-6 w-6 text-blue-200" />
+            <CalendarCheck2 className="h-6 w-6 text-blue-200" />
             <h2 className="text-lg font-bold">Онлайн-запис</h2>
           </div>
-          <img
-            src={`${OLD_SITE_ROOT}/wp-content/uploads/2025/03/photo_2025-03-03_03-53-49-220x300.jpg`}
-            alt="QR-код для онлайн-запису за Програмою медичних гарантій"
-            className="mx-auto mb-4 max-h-64 rounded-lg bg-white object-contain p-3"
-          />
-          <p className="mb-4 text-sm leading-relaxed text-blue-100">Відскануйте QR-код або скористайтеся онлайн-записом.</p>
+          <p className="mb-5 text-sm leading-relaxed text-blue-100">
+            Запис за Програмою медичних гарантій здійснюється через сервіс Likari.in.ua. Підготуйте номер електронного направлення та документ, що посвідчує особу.
+          </p>
           <a href="https://likari.in.ua/" target="_blank" rel="noreferrer">
             <Button className="w-full bg-white text-blue-900 hover:bg-blue-50">Перейти до запису</Button>
           </a>
