@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "prices:fetch": "node --env-file=.env.local scripts/fetch-prices.mjs",
+    "prices:fetch": "node --env-file-if-exists=.env.local scripts/fetch-prices.mjs",
     "build": "npm run prices:fetch && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
