@@ -43,7 +43,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          STRAPI_URL: ${{ vars.STRAPI_URL }}
+          VITE_STRAPI_URL: ${{ vars.VITE_STRAPI_URL || vars.STRAPI_URL }}
 
       - name: Verify build output
         run: |
