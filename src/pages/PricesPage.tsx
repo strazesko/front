@@ -133,7 +133,7 @@ export const PricesPage = () => {
                           </td>
                         </tr>
                         {group.items.map((tariff) => (
-                          <tr key={tariff.id} className="border-b last:border-0 hover:bg-slate-50 transition-colors">
+                          <tr key={tariff.code} className="border-b last:border-0 hover:bg-slate-50 transition-colors">
                             <td className="p-4 align-top text-sm font-bold text-slate-500">{tariff.code}</td>
                             <td className="p-4 align-top text-slate-800 font-medium">
                               <span>{tariff.name}</span>
